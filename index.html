@@ -850,6 +850,55 @@
       margin:8px 0 2px;
     }
 
+    /* Πτυσσόμενος οδηγός (30/11/2026, ζήτηση ιδιοκτήτη): κλειστός φαίνεται ο τίτλος και οι ενότητες,
+       το κείμενο ανοίγει με το κουμπί ή με ένα από τα κουμπάκια. Μένει όλο στο HTML. */
+    .guide,.guide-body h3,.guide-body .sources{scroll-margin-top:84px}
+    .guide-top{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;align-items:center}
+    .guide-ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;
+      background:linear-gradient(135deg,var(--pri) 0%,var(--pri-2) 100%);box-shadow:0 8px 18px rgba(15,118,110,.25)}
+    .guide-ico svg{width:23px;height:23px}
+    .guide-intro{display:contents}
+    .guide .guide-intro h2{grid-column:2;margin:0;line-height:1.3}
+    .guide .guide-sub{grid-column:2;margin:6px 0 0;color:var(--mut);font-size:14.5px;line-height:1.55}
+    .guide-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+    .guide .guide-chips a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+      border:1px solid rgba(15,118,110,.18);background:var(--soft);color:var(--pri-dark);font-size:13px;font-weight:600;
+      line-height:1.2;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+    .guide .guide-chips a::before{content:"";width:6px;height:6px;border-radius:50%;background:#f2a516}
+    .guide .guide-chips a:hover{background:#fff;border-color:var(--pri);color:var(--pri)}
+    .guide-more{margin-top:18px}
+    .guide-toggle{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:center;gap:9px;
+      padding:13px 18px;border-radius:13px;border:1.5px solid var(--pri);background:#fff;color:var(--pri);
+      font-size:15px;font-weight:700;transition:background .15s,color .15s,box-shadow .15s,border-color .15s}
+    .guide-toggle::-webkit-details-marker{display:none}
+    .guide-toggle:hover{background:var(--pri);color:#fff;box-shadow:0 8px 18px rgba(15,118,110,.25)}
+    .guide-toggle:focus-visible,.guide-close:focus-visible,.guide .guide-chips a:focus-visible{outline:3px solid rgba(15,118,110,.35);outline-offset:2px}
+    .guide-toggle svg{width:18px;height:18px;flex:none;transition:transform .25s ease}
+    .guide-more[open] > .guide-toggle{background:var(--soft);border-color:transparent;color:var(--pri-dark);box-shadow:none}
+    .guide-more[open] > .guide-toggle svg{transform:rotate(180deg)}
+    .gt-close,.guide-more[open] .gt-open{display:none}
+    .guide-more[open] .gt-close{display:inline}
+    .guide-body{padding-top:10px}
+    .guide-more[open] .guide-body{animation:guideIn .3s ease}
+    @keyframes guideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    .guide-close{display:flex;align-items:center;gap:6px;margin:24px auto 0;padding:9px 16px;border-radius:999px;
+      border:1px solid var(--line);background:#fff;color:var(--mut);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+    .guide-close svg{width:15px;height:15px}
+    .guide-close:hover{color:var(--pri-dark);border-color:var(--pri)}
+    @media(max-width:600px){
+      .guide-top{grid-template-columns:40px minmax(0,1fr);column-gap:12px}
+      .guide-ico{width:40px;height:40px;border-radius:11px}
+      .guide-ico svg{width:20px;height:20px}
+      .guide .guide-intro h2{font-size:19px}
+      .guide .guide-sub{grid-column:1 / -1;margin-top:12px}
+      .guide-chips{gap:6px}
+      .guide .guide-chips a{padding:6px 11px;font-size:12.5px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .guide-more[open] .guide-body{animation:none}
+      .guide-toggle svg{transition:none}
+    }
+
     @media(max-width:920px){
       .guide-grid{
         grid-template-columns:1fr;
@@ -1950,119 +1999,139 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
     </div>
 
     <section class="guide" aria-labelledby="guideTitle">
-      <h2 id="guideTitle">Πώς υπολογίζεται ο καθαρός μισθός το 2027</h2>
-
-      <div class="guide-grid">
-        <div>
-          <h3>Ιδιωτικός τομέας</h3>
-          <p>Από τον μικτό αφαιρούνται οι εισφορές του εργαζομένου στον e-ΕΦΚΑ: <strong>13,37%</strong>, και από 1/4/2027 <strong>12,87%</strong>, μέχρι το πλαφόν των 7.761,94 € τον μήνα. Ό,τι μένει είναι το φορολογητέο. Ο φόρος βγαίνει από την κλίμακα του άρθρου 15 ΚΦΕ (9% έως 44%, με μειωμένους συντελεστές για παιδιά και νέους έως 30 ετών) μείον την έκπτωση φόρου (777 € χωρίς παιδιά). Ο ετήσιος φόρος μοιράζεται στους 14 μισθούς.</p>
-        </div>
-        <div>
-          <h3>Δημόσιο</h3>
-          <p>Στο ενιαίο μισθολόγιο ο βασικός μισθός εξαρτάται από την κατηγορία (ΠΕ, ΤΕ, ΔΕ, ΥΕ) και το μισθολογικό κλιμάκιο. Προστίθενται επίδομα θέσης ευθύνης και οικογενειακή παροχή. Οι κρατήσεις είναι συνολικά <strong>22,22%</strong> (ΕΦΚΑ, ΤΠΔΥ, ΜΤΠΥ, ΤΕΑΔΥ, υγειονομική, αλληλεγγύη) και ο μισθός καταβάλλεται <strong>12 φορές</strong> τον χρόνο. Από τον Δεκέμβριο 2027 προστίθεται επίδομα 500 €.</p>
-        </div>
-        <div>
-          <h3>Από καθαρά σε μικτά</h3>
-          <p>Αν ξέρεις τα καθαρά που θέλεις, για παράδειγμα σε μια προσφορά εργασίας, διάλεξε «Καθαρά → Μικτά». Ο υπολογιστής βρίσκει τον μικτό μισθό που δίνει ακριβώς αυτά τα καθαρά, με τις ίδιες εισφορές και τον ίδιο φόρο. Δείχνει και το κόστος του εργοδότη.</p>
+      <div class="guide-top">
+        <span class="guide-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span>
+        <div class="guide-intro">
+          <h2 id="guideTitle">Πώς υπολογίζεται ο καθαρός μισθός το 2027</h2>
+          <p class="guide-sub">Εισφορές και φόρος με απλά λόγια, πίνακες με τα καθαρά ανά μισθό και ηλικία, οι αλλαγές του 2027 και απαντήσεις στις πιο συχνές ερωτήσεις.</p>
         </div>
       </div>
+      <div class="guide-chips" role="navigation" aria-label="Ενότητες του οδηγού">
+        <a href="#pinakas">Πίνακας καθαρών</a>
+        <a href="#ilikia">Ανά ηλικία</a>
+        <a href="#allages">Τι αλλάζει το 2027</a>
+        <a href="#odigoi">Οδηγοί και υπολογιστές</a>
+        <a href="#faq">Συχνές ερωτήσεις</a>
+        <a href="#piges">Πηγές</a>
+      </div>
+      <details class="guide-more" id="odigos">
+        <summary class="guide-toggle"><span class="gt-open">Δες όλο τον οδηγό</span><span class="gt-close">Κλείσε τον οδηγό</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="guide-body">
+          <div class="guide-grid">
+            <div>
+              <h3>Ιδιωτικός τομέας</h3>
+              <p>Από τον μικτό αφαιρούνται οι εισφορές του εργαζομένου στον e-ΕΦΚΑ: <strong>13,37%</strong>, και από 1/4/2027 <strong>12,87%</strong>, μέχρι το πλαφόν των 7.761,94 € τον μήνα. Ό,τι μένει είναι το φορολογητέο. Ο φόρος βγαίνει από την κλίμακα του άρθρου 15 ΚΦΕ (9% έως 44%, με μειωμένους συντελεστές για παιδιά και νέους έως 30 ετών) μείον την έκπτωση φόρου (777 € χωρίς παιδιά). Ο ετήσιος φόρος μοιράζεται στους 14 μισθούς.</p>
+            </div>
+            <div>
+              <h3>Δημόσιο</h3>
+              <p>Στο ενιαίο μισθολόγιο ο βασικός μισθός εξαρτάται από την κατηγορία (ΠΕ, ΤΕ, ΔΕ, ΥΕ) και το μισθολογικό κλιμάκιο. Προστίθενται επίδομα θέσης ευθύνης και οικογενειακή παροχή. Οι κρατήσεις είναι συνολικά <strong>22,22%</strong> (ΕΦΚΑ, ΤΠΔΥ, ΜΤΠΥ, ΤΕΑΔΥ, υγειονομική, αλληλεγγύη) και ο μισθός καταβάλλεται <strong>12 φορές</strong> τον χρόνο. Από τον Δεκέμβριο 2027 προστίθεται επίδομα 500 €.</p>
+            </div>
+            <div>
+              <h3>Από καθαρά σε μικτά</h3>
+              <p>Αν ξέρεις τα καθαρά που θέλεις, για παράδειγμα σε μια προσφορά εργασίας, διάλεξε «Καθαρά → Μικτά». Ο υπολογιστής βρίσκει τον μικτό μισθό που δίνει ακριβώς αυτά τα καθαρά, με τις ίδιες εισφορές και τον ίδιο φόρο. Δείχνει και το κόστος του εργοδότη.</p>
+            </div>
+          </div>
 
-      <h3 id="pinakas">Πίνακας: τι μένει από κάθε μικτό μισθό το 2027</h3>
-      <p>Καθαρά ανά μισθό από τον Απρίλιο 2027, στον ιδιωτικό τομέα, με 14 μισθούς, για εργαζόμενο 31 ετών και πάνω. Η τελευταία στήλη δείχνει τι πληρώνει ο εργοδότης τον μήνα για τον ίδιο μισθό. Η εισφορά 12,87% και ο μηδενικός φόρος των τριτέκνων στηρίζονται σε σχέδιο νόμου.</p>
-      <div class="guide-table"><table>
-        <thead><tr><th>Μικτός</th><th>Χωρίς παιδιά</th><th>1 παιδί</th><th>2 παιδιά</th><th>3 παιδιά</th><th>Κόστος εργοδότη</th></tr></thead>
-        <tbody>
-          <tr><td><strong>920 €</strong></td><td>775,55 €</td><td>786,06 €</td><td>801,60 €</td><td>801,60 €</td><td>1.120,47 €</td></tr>
-          <tr><td><strong>1.000 €</strong></td><td>831,06 €</td><td>842,97 €</td><td>861,80 €</td><td>871,30 €</td><td>1.217,90 €</td></tr>
-          <tr><td><strong>1.200 €</strong></td><td>967,03 €</td><td>982,42 €</td><td>1.004,73 €</td><td>1.045,56 €</td><td>1.461,48 €</td></tr>
-          <tr><td><strong>1.500 €</strong></td><td>1.170,99 €</td><td>1.191,60 €</td><td>1.219,13 €</td><td>1.306,95 €</td><td>1.826,85 €</td></tr>
-          <tr><td><strong>1.800 €</strong></td><td>1.366,67 €</td><td>1.392,50 €</td><td>1.425,26 €</td><td>1.568,34 €</td><td>2.192,22 €</td></tr>
-          <tr><td><strong>2.000 €</strong></td><td>1.492,20 €</td><td>1.521,51 €</td><td>1.557,75 €</td><td>1.742,60 €</td><td>2.435,80 €</td></tr>
-          <tr><td><strong>2.500 €</strong></td><td>1.803,40 €</td><td>1.840,76 €</td><td>1.885,04 €</td><td>2.093,62 €</td><td>3.044,75 €</td></tr>
-          <tr><td><strong>3.000 €</strong></td><td>2.082,41 €</td><td>2.119,77 €</td><td>2.164,05 €</td><td>2.372,62 €</td><td>3.653,70 €</td></tr>
-          <tr><td><strong>4.000 €</strong></td><td>2.609,24 €</td><td>2.646,60 €</td><td>2.690,88 €</td><td>2.899,45 €</td><td>4.871,60 €</td></tr>
-          <tr><td><strong>5.000 €</strong></td><td>3.134,85 €</td><td>3.163,43 €</td><td>3.202,12 €</td><td>3.410,69 €</td><td>6.089,50 €</td></tr>
-        </tbody>
-      </table></div>
-      <p>Από τα 1.000 € στα 2.000 € ο μικτός διπλασιάζεται, αλλά τα καθαρά ανεβαίνουν περίπου 80% (από 831,06 € σε 1.492,20 €), γιατί ένα όλο και μεγαλύτερο μέρος φορολογείται με 20% και 26%. Ο ίδιος ο υπολογισμός, βήμα-βήμα για τα 1.500 €, υπάρχει στη <a href="/methodos.html">μεθοδολογία</a>.</p>
+          <h3 id="pinakas">Πίνακας: τι μένει από κάθε μικτό μισθό το 2027</h3>
+          <p>Καθαρά ανά μισθό από τον Απρίλιο 2027, στον ιδιωτικό τομέα, με 14 μισθούς, για εργαζόμενο 31 ετών και πάνω. Η τελευταία στήλη δείχνει τι πληρώνει ο εργοδότης τον μήνα για τον ίδιο μισθό. Η εισφορά 12,87% και ο μηδενικός φόρος των τριτέκνων στηρίζονται σε σχέδιο νόμου.</p>
+          <div class="guide-table"><table>
+            <thead><tr><th>Μικτός</th><th>Χωρίς παιδιά</th><th>1 παιδί</th><th>2 παιδιά</th><th>3 παιδιά</th><th>Κόστος εργοδότη</th></tr></thead>
+            <tbody>
+              <tr><td><strong>920 €</strong></td><td>775,55 €</td><td>786,06 €</td><td>801,60 €</td><td>801,60 €</td><td>1.120,47 €</td></tr>
+              <tr><td><strong>1.000 €</strong></td><td>831,06 €</td><td>842,97 €</td><td>861,80 €</td><td>871,30 €</td><td>1.217,90 €</td></tr>
+              <tr><td><strong>1.200 €</strong></td><td>967,03 €</td><td>982,42 €</td><td>1.004,73 €</td><td>1.045,56 €</td><td>1.461,48 €</td></tr>
+              <tr><td><strong>1.500 €</strong></td><td>1.170,99 €</td><td>1.191,60 €</td><td>1.219,13 €</td><td>1.306,95 €</td><td>1.826,85 €</td></tr>
+              <tr><td><strong>1.800 €</strong></td><td>1.366,67 €</td><td>1.392,50 €</td><td>1.425,26 €</td><td>1.568,34 €</td><td>2.192,22 €</td></tr>
+              <tr><td><strong>2.000 €</strong></td><td>1.492,20 €</td><td>1.521,51 €</td><td>1.557,75 €</td><td>1.742,60 €</td><td>2.435,80 €</td></tr>
+              <tr><td><strong>2.500 €</strong></td><td>1.803,40 €</td><td>1.840,76 €</td><td>1.885,04 €</td><td>2.093,62 €</td><td>3.044,75 €</td></tr>
+              <tr><td><strong>3.000 €</strong></td><td>2.082,41 €</td><td>2.119,77 €</td><td>2.164,05 €</td><td>2.372,62 €</td><td>3.653,70 €</td></tr>
+              <tr><td><strong>4.000 €</strong></td><td>2.609,24 €</td><td>2.646,60 €</td><td>2.690,88 €</td><td>2.899,45 €</td><td>4.871,60 €</td></tr>
+              <tr><td><strong>5.000 €</strong></td><td>3.134,85 €</td><td>3.163,43 €</td><td>3.202,12 €</td><td>3.410,69 €</td><td>6.089,50 €</td></tr>
+            </tbody>
+          </table></div>
+          <p>Από τα 1.000 € στα 2.000 € ο μικτός διπλασιάζεται, αλλά τα καθαρά ανεβαίνουν περίπου 80% (από 831,06 € σε 1.492,20 €), γιατί ένα όλο και μεγαλύτερο μέρος φορολογείται με 20% και 26%. Ο ίδιος ο υπολογισμός, βήμα-βήμα για τα 1.500 €, υπάρχει στη <a href="/methodos.html">μεθοδολογία</a>.</p>
 
-      <h3>Τι μένει ανάλογα με την ηλικία</h3>
-      <p>Οι νέοι έχουν χαμηλότερη κλίμακα: έως 25 ετών δεν πληρώνουν φόρο στα πρώτα 20.000 € και από 26 έως 30 πληρώνουν 9% στο δεύτερο κλιμάκιο. Χωρίς παιδιά, με 14 μισθούς, από τον Απρίλιο 2027:</p>
-      <div class="guide-table"><table>
-        <thead><tr><th>Μικτός</th><th>Έως 25 ετών</th><th>26–30 ετών</th><th>31 ετών και πάνω</th></tr></thead>
-        <tbody>
-          <tr><td><strong>1.000 €</strong></td><td>871,30 €</td><td>848,22 €</td><td>831,06 €</td></tr>
-          <tr><td><strong>1.500 €</strong></td><td>1.306,95 €</td><td>1.236,00 €</td><td>1.170,99 €</td></tr>
-          <tr><td><strong>2.000 €</strong></td><td>1.699,34 €</td><td>1.570,77 €</td><td>1.492,20 €</td></tr>
-        </tbody>
-      </table></div>
+          <h3 id="ilikia">Τι μένει ανάλογα με την ηλικία</h3>
+          <p>Οι νέοι έχουν χαμηλότερη κλίμακα: έως 25 ετών δεν πληρώνουν φόρο στα πρώτα 20.000 € και από 26 έως 30 πληρώνουν 9% στο δεύτερο κλιμάκιο. Χωρίς παιδιά, με 14 μισθούς, από τον Απρίλιο 2027:</p>
+          <div class="guide-table"><table>
+            <thead><tr><th>Μικτός</th><th>Έως 25 ετών</th><th>26–30 ετών</th><th>31 ετών και πάνω</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1.000 €</strong></td><td>871,30 €</td><td>848,22 €</td><td>831,06 €</td></tr>
+              <tr><td><strong>1.500 €</strong></td><td>1.306,95 €</td><td>1.236,00 €</td><td>1.170,99 €</td></tr>
+              <tr><td><strong>2.000 €</strong></td><td>1.699,34 €</td><td>1.570,77 €</td><td>1.492,20 €</td></tr>
+            </tbody>
+          </table></div>
 
-      <h3>Τι αλλάζει το 2027</h3>
-      <ul class="guide-list">
-        <li>Μείωση της εισφοράς εργαζομένου κατά 0,5 μονάδα από 1/4/2027: <a href="/articles/meiosi-eisforon-2027.html">πόσα κερδίζεις</a></li>
-        <li>Μηδενικός φόρος στα πρώτα 20.000 € για τους τρίτεκνους: <a href="/articles/triteknoi-foros-2027.html">πίνακες ανά εισόδημα</a></li>
-        <li>Πρώτη τριετία από 1/1/2027 για όσους δουλεύουν από 1/1/2024: <a href="/articles/trieties-2027.html">920 € γίνονται 1.012 €</a></li>
-        <li>Νέα αύξηση του κατώτατου μισθού τον Απρίλιο: <a href="/articles/katotatos-misthos-2027.html">τι προβλέπεται</a></li>
-        <li>Μισθολόγιο και κρατήσεις στο Δημόσιο: <a href="/articles/misthos-dimosion-ypallilon-2027.html">καθαρά ανά κλιμάκιο</a></li>
-        <li>Όλα μαζί σε ένα άρθρο: <a href="/articles/allages-2027-foros-eisfores.html">αλλαγές 2027 σε φόρο και εισφορές</a></li>
-      </ul>
+          <h3 id="allages">Τι αλλάζει το 2027</h3>
+          <ul class="guide-list">
+            <li>Μείωση της εισφοράς εργαζομένου κατά 0,5 μονάδα από 1/4/2027: <a href="/articles/meiosi-eisforon-2027.html">πόσα κερδίζεις</a></li>
+            <li>Μηδενικός φόρος στα πρώτα 20.000 € για τους τρίτεκνους: <a href="/articles/triteknoi-foros-2027.html">πίνακες ανά εισόδημα</a></li>
+            <li>Πρώτη τριετία από 1/1/2027 για όσους δουλεύουν από 1/1/2024: <a href="/articles/trieties-2027.html">920 € γίνονται 1.012 €</a></li>
+            <li>Νέα αύξηση του κατώτατου μισθού τον Απρίλιο: <a href="/articles/katotatos-misthos-2027.html">τι προβλέπεται</a></li>
+            <li>Μισθολόγιο και κρατήσεις στο Δημόσιο: <a href="/articles/misthos-dimosion-ypallilon-2027.html">καθαρά ανά κλιμάκιο</a></li>
+            <li>Όλα μαζί σε ένα άρθρο: <a href="/articles/allages-2027-foros-eisfores.html">αλλαγές 2027 σε φόρο και εισφορές</a></li>
+          </ul>
 
-      <h3>Χρήσιμοι οδηγοί</h3>
-      <ul class="guide-list">
-        <li><a href="/articles/pos-ypologizetai-o-katharos-misthos.html">Πώς υπολογίζεται ο καθαρός μισθός</a>, βήμα-βήμα με παράδειγμα</li>
-        <li><a href="/articles/doro-xristougennon-2026-pasxa-2027.html">Δώρο Χριστουγέννων 2026 και Πάσχα 2027</a>: καθαρά ανά μισθό</li>
-        <li><a href="/articles/epidoma-adeias-2027.html">Επίδομα αδείας 2027</a> και <a href="/articles/argies-2027.html">αργίες 2027</a></li>
-        <li><a href="/articles/misthos-ekpaideftikon-2027.html">Μισθός εκπαιδευτικών 2027</a>: μόνιμοι, νεοδιόριστοι, αναπληρωτές</li>
-        <li><a href="/articles/mpokaki-2027.html">Μπλοκάκι 2027</a>: εισφορές, φόρος και τεκμαρτό</li>
-        <li>Υπολογιστές: <a href="/ypologismos-dorou-xristougennon.html">δώρο Χριστουγέννων και Πάσχα</a>, <a href="/apozimiosi-apolysis.html">αποζημίωση απόλυσης και εκκαθάριση</a>, <a href="/yperories.html">υπερωρίες, Κυριακές και νυχτερινά</a>, <a href="/misthotos-i-mpokaki.html">μισθωτός ή μπλοκάκι</a>, <a href="/ypologismos-epidomatos-anergias.html">επίδομα ανεργίας</a></li>
-        <li lang="en">In English: <a href="/en/" hreflang="en">Greece net salary calculator 2027</a></li>
-        <li>Για επιχειρήσεις: <a href="/ergodotes.html">κόστος εργοδότη ανά μισθό</a> και οι <a href="/articles/psifiaki-karta-neoi-kladoi-16-noemvriou.html">νέοι κλάδοι στην ψηφιακή κάρτα από 16/11</a></li>
-      </ul>
+          <h3 id="odigoi">Χρήσιμοι οδηγοί</h3>
+          <ul class="guide-list">
+            <li><a href="/articles/pos-ypologizetai-o-katharos-misthos.html">Πώς υπολογίζεται ο καθαρός μισθός</a>, βήμα-βήμα με παράδειγμα</li>
+            <li><a href="/articles/doro-xristougennon-2026-pasxa-2027.html">Δώρο Χριστουγέννων 2026 και Πάσχα 2027</a>: καθαρά ανά μισθό</li>
+            <li><a href="/articles/epidoma-adeias-2027.html">Επίδομα αδείας 2027</a> και <a href="/articles/argies-2027.html">αργίες 2027</a></li>
+            <li><a href="/articles/misthos-ekpaideftikon-2027.html">Μισθός εκπαιδευτικών 2027</a>: μόνιμοι, νεοδιόριστοι, αναπληρωτές</li>
+            <li><a href="/articles/mpokaki-2027.html">Μπλοκάκι 2027</a>: εισφορές, φόρος και τεκμαρτό</li>
+            <li>Υπολογιστές: <a href="/ypologismos-dorou-xristougennon.html">δώρο Χριστουγέννων και Πάσχα</a>, <a href="/apozimiosi-apolysis.html">αποζημίωση απόλυσης και εκκαθάριση</a>, <a href="/yperories.html">υπερωρίες, Κυριακές και νυχτερινά</a>, <a href="/misthotos-i-mpokaki.html">μισθωτός ή μπλοκάκι</a>, <a href="/ypologismos-epidomatos-anergias.html">επίδομα ανεργίας</a></li>
+            <li lang="en">In English: <a href="/en/" hreflang="en">Greece net salary calculator 2027</a></li>
+            <li>Για επιχειρήσεις: <a href="/ergodotes.html">κόστος εργοδότη ανά μισθό</a> και οι <a href="/articles/psifiaki-karta-neoi-kladoi-16-noemvriou.html">νέοι κλάδοι στην ψηφιακή κάρτα από 16/11</a></li>
+          </ul>
 
-      <h3>Συχνές ερωτήσεις</h3>
-      <details class="faq">
-        <summary>Πόσα είναι τα καθαρά για 1.000 € μικτά;</summary>
-        <p>Για εργαζόμενο ιδιωτικού τομέα χωρίς παιδιά, άνω των 30, με 14 μισθούς, περίπου 827 € καθαρά με τους κανόνες του 2026 και 831 € από τον Απρίλιο 2027.</p>
-      </details>
-      <details class="faq">
-        <summary>Πόσα καθαρά είναι 1.500 € μικτά το 2027;</summary>
-        <p>Περίπου 1.171 € τον μήνα από τον Απρίλιο 2027 και 1.163 € τον Ιανουάριο με τον Μάρτιο, για εργαζόμενο χωρίς παιδιά, άνω των 30, με 14 μισθούς. Με 2 παιδιά περίπου 1.219 €. Η ανάλυση βήμα-βήμα είναι στον <a href="/articles/pos-ypologizetai-o-katharos-misthos.html">οδηγό καθαρού μισθού</a>.</p>
-      </details>
-      <details class="faq">
-        <summary>Πώς βρίσκω τα μικτά από τα καθαρά;</summary>
-        <p>Πάτα «Καθαρά → Μικτά» και γράψε τα καθαρά που θέλεις. Ο υπολογιστής βρίσκει τον μικτό που δίνει ακριβώς αυτά τα καθαρά. Για 1.000 € καθαρά το 2027 χρειάζονται περίπου 1.248,49 € μικτά, χωρίς παιδιά, άνω των 30.</p>
-      </details>
-      <details class="faq">
-        <summary>Πόσα καθαρά παίρνει ένας δημόσιος υπάλληλος;</summary>
-        <p>Στο ενιαίο μισθολόγιο ένας ΠΕ στο 1ο κλιμάκιο έχει 1.232 € μικτά και, χωρίς παιδιά, περίπου 923 € καθαρά με όλες τις κρατήσεις (22,22%). Δες τα κλιμάκια στο άρθρο για τον <a href="/articles/misthos-dimosion-ypallilon-2027.html">μισθό δημοσίων υπαλλήλων 2027</a>.</p>
-      </details>
-      <details class="faq">
-        <summary>Γιατί ο φόρος αλλάζει με τα παιδιά;</summary>
-        <p>Τα εξαρτώμενα τέκνα μειώνουν τους συντελεστές της κλίμακας και αυξάνουν την έκπτωση φόρου. Με 4 ή περισσότερα παιδιά, και από το 2027 με 3, τα πρώτα 20.000 € φορολογούνται με 0%.</p>
-      </details>
-      <details class="faq">
-        <summary>Είναι ακριβής ο υπολογισμός;</summary>
-        <p>Χρησιμοποιεί τους ισχύοντες συντελεστές και τα μέτρα του 2027 όπως έχουν ανακοινωθεί. Η μισθοδοσία μπορεί να διαφέρει λίγο, λόγω επιδομάτων, υπερωριών ή διαφορετικής κατανομής του φόρου στους μήνες. Η τελική εκκαθάριση γίνεται με τη φορολογική δήλωση.</p>
-      </details>
-      <details class="faq">
-        <summary>Αποθηκεύονται τα στοιχεία που βάζω;</summary>
-        <p>Όχι. Ο υπολογισμός γίνεται εξ ολοκλήρου στον browser σου και τα ποσά δεν στέλνονται πουθενά. Δες την <a href="/privacy-policy.html">πολιτική απορρήτου</a>.</p>
-      </details>
+          <h3 id="faq">Συχνές ερωτήσεις</h3>
+          <details class="faq">
+            <summary>Πόσα είναι τα καθαρά για 1.000 € μικτά;</summary>
+            <p>Για εργαζόμενο ιδιωτικού τομέα χωρίς παιδιά, άνω των 30, με 14 μισθούς, περίπου 827 € καθαρά με τους κανόνες του 2026 και 831 € από τον Απρίλιο 2027.</p>
+          </details>
+          <details class="faq">
+            <summary>Πόσα καθαρά είναι 1.500 € μικτά το 2027;</summary>
+            <p>Περίπου 1.171 € τον μήνα από τον Απρίλιο 2027 και 1.163 € τον Ιανουάριο με τον Μάρτιο, για εργαζόμενο χωρίς παιδιά, άνω των 30, με 14 μισθούς. Με 2 παιδιά περίπου 1.219 €. Η ανάλυση βήμα-βήμα είναι στον <a href="/articles/pos-ypologizetai-o-katharos-misthos.html">οδηγό καθαρού μισθού</a>.</p>
+          </details>
+          <details class="faq">
+            <summary>Πώς βρίσκω τα μικτά από τα καθαρά;</summary>
+            <p>Πάτα «Καθαρά → Μικτά» και γράψε τα καθαρά που θέλεις. Ο υπολογιστής βρίσκει τον μικτό που δίνει ακριβώς αυτά τα καθαρά. Για 1.000 € καθαρά το 2027 χρειάζονται περίπου 1.248,49 € μικτά, χωρίς παιδιά, άνω των 30.</p>
+          </details>
+          <details class="faq">
+            <summary>Πόσα καθαρά παίρνει ένας δημόσιος υπάλληλος;</summary>
+            <p>Στο ενιαίο μισθολόγιο ένας ΠΕ στο 1ο κλιμάκιο έχει 1.232 € μικτά και, χωρίς παιδιά, περίπου 923 € καθαρά με όλες τις κρατήσεις (22,22%). Δες τα κλιμάκια στο άρθρο για τον <a href="/articles/misthos-dimosion-ypallilon-2027.html">μισθό δημοσίων υπαλλήλων 2027</a>.</p>
+          </details>
+          <details class="faq">
+            <summary>Γιατί ο φόρος αλλάζει με τα παιδιά;</summary>
+            <p>Τα εξαρτώμενα τέκνα μειώνουν τους συντελεστές της κλίμακας και αυξάνουν την έκπτωση φόρου. Με 4 ή περισσότερα παιδιά, και από το 2027 με 3, τα πρώτα 20.000 € φορολογούνται με 0%.</p>
+          </details>
+          <details class="faq">
+            <summary>Είναι ακριβής ο υπολογισμός;</summary>
+            <p>Χρησιμοποιεί τους ισχύοντες συντελεστές και τα μέτρα του 2027 όπως έχουν ανακοινωθεί. Η μισθοδοσία μπορεί να διαφέρει λίγο, λόγω επιδομάτων, υπερωριών ή διαφορετικής κατανομής του φόρου στους μήνες. Η τελική εκκαθάριση γίνεται με τη φορολογική δήλωση.</p>
+          </details>
+          <details class="faq">
+            <summary>Αποθηκεύονται τα στοιχεία που βάζω;</summary>
+            <p>Όχι. Ο υπολογισμός γίνεται εξ ολοκλήρου στον browser σου και τα ποσά δεν στέλνονται πουθενά. Δες την <a href="/privacy-policy.html">πολιτική απορρήτου</a>.</p>
+          </details>
 
-      <!-- sources:start -->
-      <aside class="sources" aria-label="Πηγές">
-        <h3>Πηγές</h3>
-        <ul>
-          <li><a href="https://www.aade.gr/sites/default/files/2025-11/%CE%91%CE%A0%CE%9F%CE%A3%CE%A0%CE%91%CE%A3%CE%9C%CE%91%20%CE%A6%CE%95%CE%9A%20%CE%91%20198_2025%20%CE%9D%205246_2025.pdf" target="_blank" rel="noopener">ΑΑΔΕ, ν. 5246/2025 (ΦΕΚ Α΄ 198/2025): νέα κλίμακα φόρου εισοδήματος</a></li>
-          <li><a href="https://www.e-efka.gov.gr/el/egkyklioi-kai-genika-eggrapha/egkyklios-42026" target="_blank" rel="noopener">e-ΕΦΚΑ, εγκύκλιος 4/2026: πλαφόν 7.761,94 € και ποσά ασφαλιστικών κατηγοριών από 1/1/2026</a></li>
-          <li><a href="https://www.e-efka.gov.gr/el/sychnes-eroteseis/asphalisi-eisphores/asphalismenoi/misthotoi-0/genikes-eroteseis" target="_blank" rel="noopener">e-ΕΦΚΑ, συχνές ερωτήσεις για την ασφάλιση μισθωτών</a></li>
-          <li><a href="https://minfin.gov.gr/wp-content/uploads/2026/10/%CE%9A%CF%85%CF%81%CE%B9%CF%8C%CF%84%CE%B5%CF%81%CE%B1-%CF%83%CE%B7%CE%BC%CE%B5%CE%AF%CE%B1-%CE%A0%CF%81%CE%BF%CF%83%CF%87%CE%B5%CE%B4%CE%AF%CE%BF%CF%85-2027.pdf" target="_blank" rel="noopener">Υπουργείο Εθνικής Οικονομίας και Οικονομικών, Προσχέδιο Προϋπολογισμού 2027: κυριότερα σημεία</a></li>
-          <li><a href="https://minfin.gov.gr/anartithike-se-dimosia-diavoulefsi-to-nomoschedio-me-ta-metra-pou-anakoinothikan-stin-90i-diethni-ekthesi-thessalonikis-kai-efarmozontai-kata-ta-eti-2026-kai-2027/" target="_blank" rel="noopener">Υπουργείο Εθνικής Οικονομίας και Οικονομικών: το νομοσχέδιο με τα μέτρα της ΔΕΘ σε δημόσια διαβούλευση</a></li>
-          <li><a href="https://www.oenet.gr/online/oen/item/134328-anaprosarmogi-ton-vasikon-misthon-tou-prosopikou-dimosiou-tomea-etous-2026" target="_blank" rel="noopener">Εγκύκλιος 54692 ΕΞ/03-04-2026: αναπροσαρμογή βασικών μισθών δημόσιου τομέα (κείμενο στο oenet.gr)</a></li>
-        </ul>
-        <p>Οι σύνδεσμοι ελέγχθηκαν την 1/11/2026. <a href="/methodos.html">Πώς υπολογίζουμε και πώς ελέγχουμε τα νούμερα</a> · <a href="/contact.html">Βρήκες λάθος; Γράψε μας</a></p>
-      </aside>
-      <!-- sources:end -->
+          <!-- sources:start -->
+          <aside class="sources" id="piges" aria-label="Πηγές">
+            <h3>Πηγές</h3>
+            <ul>
+              <li><a href="https://www.aade.gr/sites/default/files/2025-11/%CE%91%CE%A0%CE%9F%CE%A3%CE%A0%CE%91%CE%A3%CE%9C%CE%91%20%CE%A6%CE%95%CE%9A%20%CE%91%20198_2025%20%CE%9D%205246_2025.pdf" target="_blank" rel="noopener">ΑΑΔΕ, ν. 5246/2025 (ΦΕΚ Α΄ 198/2025): νέα κλίμακα φόρου εισοδήματος</a></li>
+              <li><a href="https://www.e-efka.gov.gr/el/egkyklioi-kai-genika-eggrapha/egkyklios-42026" target="_blank" rel="noopener">e-ΕΦΚΑ, εγκύκλιος 4/2026: πλαφόν 7.761,94 € και ποσά ασφαλιστικών κατηγοριών από 1/1/2026</a></li>
+              <li><a href="https://www.e-efka.gov.gr/el/sychnes-eroteseis/asphalisi-eisphores/asphalismenoi/misthotoi-0/genikes-eroteseis" target="_blank" rel="noopener">e-ΕΦΚΑ, συχνές ερωτήσεις για την ασφάλιση μισθωτών</a></li>
+              <li><a href="https://minfin.gov.gr/wp-content/uploads/2026/10/%CE%9A%CF%85%CF%81%CE%B9%CF%8C%CF%84%CE%B5%CF%81%CE%B1-%CF%83%CE%B7%CE%BC%CE%B5%CE%AF%CE%B1-%CE%A0%CF%81%CE%BF%CF%83%CF%87%CE%B5%CE%B4%CE%AF%CE%BF%CF%85-2027.pdf" target="_blank" rel="noopener">Υπουργείο Εθνικής Οικονομίας και Οικονομικών, Προσχέδιο Προϋπολογισμού 2027: κυριότερα σημεία</a></li>
+              <li><a href="https://minfin.gov.gr/anartithike-se-dimosia-diavoulefsi-to-nomoschedio-me-ta-metra-pou-anakoinothikan-stin-90i-diethni-ekthesi-thessalonikis-kai-efarmozontai-kata-ta-eti-2026-kai-2027/" target="_blank" rel="noopener">Υπουργείο Εθνικής Οικονομίας και Οικονομικών: το νομοσχέδιο με τα μέτρα της ΔΕΘ σε δημόσια διαβούλευση</a></li>
+              <li><a href="https://www.oenet.gr/online/oen/item/134328-anaprosarmogi-ton-vasikon-misthon-tou-prosopikou-dimosiou-tomea-etous-2026" target="_blank" rel="noopener">Εγκύκλιος 54692 ΕΞ/03-04-2026: αναπροσαρμογή βασικών μισθών δημόσιου τομέα (κείμενο στο oenet.gr)</a></li>
+            </ul>
+            <p>Οι σύνδεσμοι ελέγχθηκαν την 1/11/2026. <a href="/methodos.html">Πώς υπολογίζουμε και πώς ελέγχουμε τα νούμερα</a> · <a href="/contact.html">Βρήκες λάθος; Γράψε μας</a></p>
+          </aside>
+          <!-- sources:end -->
+
+          <button type="button" class="guide-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>Κλείσε τον οδηγό</button>
+        </div>
+      </details>
     </section>
 
   </main>
@@ -3497,6 +3566,33 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
     fillAnnexMk();
     syncForm();
     zeroResults();
+
+    /* Πτυσσόμενος οδηγός: τα κουμπάκια και κάθε σύνδεσμος #… ανοίγουν πρώτα τον οδηγό και μετά πάνε στην ενότητα. */
+    (function () {
+      var more = document.querySelector('.guide-more');
+      if (!more) return;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function goTo(id, smooth) {
+        var t = id && document.getElementById(id);
+        if (!t || !more.contains(t)) return false;
+        more.open = true;
+        requestAnimationFrame(function () { t.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto', block: 'start' }); });
+        return true;
+      }
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var h = a.getAttribute('href');
+          if (goTo(h.slice(1), true)) { e.preventDefault(); history.replaceState(null, '', h); }
+        });
+      });
+      function fromHash(smooth) { try { goTo(decodeURIComponent(location.hash.slice(1)), smooth); } catch (e) {} }
+      if (location.hash) fromHash(false);
+      window.addEventListener('hashchange', function () { fromHash(true); });
+      more.querySelector('.guide-close').addEventListener('click', function () {
+        more.open = false;
+        more.closest('.guide').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      });
+    })();
   </script>
 
 </body>
