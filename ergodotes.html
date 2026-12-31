@@ -2208,7 +2208,8 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
         ? r2(empBeforeCut * MONTHS_BEFORE_CUT_2027 + empMonthly * (p.payMonths - MONTHS_BEFORE_CUT_2027))
         : r2(empMonthly * p.payMonths);
       const annualTax = taxFor(p.year, r2(annualGross - annualContrib), p.ageBand, p.children);
-      const monthlyTax = r2(annualTax / p.payMonths);
+      // Παρακράτηση του μήνα (ΠΟΛ.1072/2015): το φορολογητέο του μήνα επί 14 ή 12. Για το 2027, από τον Απρίλιο.
+      const monthlyTax = r2(taxFor(p.year, r2(annualGross - r2(empMonthly * p.payMonths)), p.ageBand, p.children) / p.payMonths);
       const employerAnnual = r2(employerMonthly * p.payMonths);
       return {
         gross,

@@ -2217,6 +2217,11 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       return gross * payMonths - insured * EMPLOYEE_RATE * payMonths;
     }
 
+    // Παρακράτηση ενός μήνα (ΠΟΛ.1072/2015): το φορολογητέο του μήνα, με τη δική του εισφορά, επί 14 ή 12.
+    function annualizedTaxable(gross, payMonths, rate){
+      return r2(r2(gross * payMonths) - r2(r2(Math.min(gross, INSURANCE_CAP) * rate) * payMonths));
+    }
+
     // Ο φόρος που αναλογεί σε επιπλέον φορολογητέο ποσό, πάνω σε ετήσιο μισθό: η διαφορά του ετήσιου φόρου
     // με και χωρίς αυτό (όπως η παρακράτηση της μισθοδοσίας για δώρα και υπερωρίες).
     function marginalTax(year, baseTaxable, extraTaxable, ageBand, children){
@@ -2395,7 +2400,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       const contrib = r2(insuredExtra * rate);
 
       // Φόρος: σαν να είναι οι ίδιες ώρες κάθε μήνα (όπως η παρακράτηση της μισθοδοσίας).
-      const baseTaxable = annualTaxable(year, monthly, p.payMonths);
+      const baseTaxable = annualizedTaxable(monthly, p.payMonths, rate);
       const tax = r2(marginalTax(year, baseTaxable, 12 * (gross - contrib), p.ageBand, p.children) / 12);
       const net = r2(gross - contrib - tax);
 

@@ -2146,6 +2146,11 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       return gross * payMonths - insured * EMPLOYEE_RATE * payMonths;
     }
 
+    // Παρακράτηση ενός μήνα (ΠΟΛ.1072/2015): το φορολογητέο του μήνα, με τη δική του εισφορά, επί 14 ή 12.
+    function annualizedTaxable(gross, payMonths, rate){
+      return r2(r2(gross * payMonths) - r2(r2(Math.min(gross, INSURANCE_CAP) * rate) * payMonths));
+    }
+
     // Ο φόρος που αναλογεί σε επιπλέον φορολογητέο ποσό, πάνω σε ετήσιο μισθό: η διαφορά του ετήσιου φόρου
     // με και χωρίς αυτό (όπως η παρακράτηση της μισθοδοσίας για δώρα και υπερωρίες).
     function marginalTax(year, baseTaxable, extraTaxable, ageBand, children){
@@ -2270,14 +2275,22 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       const before = r2(annualTax(p.year, forTax, p.ageBand, p.children));
       const credit = Math.min(before, taxCredit(p.children, forTax));
       const tax = r2(Math.max(0, before - credit));
-      const monthlyTax = r2(tax / p.payMonths);
+      // Monthly withholding (circular POL.1072/2015): that month's taxable pay × 14 or 12, yearly tax, ÷ 14 or 12.
+      const withheld = contrib => {
+        const t = r2(annualGross - r2(contrib * p.payMonths));
+        const ft = p.repat ? r2(t * 0.5) : t;
+        const b = r2(annualTax(p.year, ft, p.ageBand, p.children));
+        return r2(r2(Math.max(0, b - Math.min(b, taxCredit(p.children, ft)))) / p.payMonths);
+      };
+      const monthlyTax = withheld(empAfter);
+      const monthlyTaxBefore = withheld(empBefore);
       const employer = r2(insured * EMPLOYER_RATE);
       return {
-        gross, empBefore, empAfter, annualGross, annualContrib, taxable, forTax, before, credit, tax, monthlyTax,
+        gross, empBefore, empAfter, annualGross, annualContrib, taxable, forTax, before, credit, tax, monthlyTax, monthlyTaxBefore,
         rateBefore: EMPLOYEE_RATE,
         rateAfter: p.year === 2027 ? EMPLOYEE_RATE - DYPA_CUT_2027 : EMPLOYEE_RATE,
         net: r2(gross - empAfter - monthlyTax),
-        netBefore: r2(gross - empBefore - monthlyTax),
+        netBefore: r2(gross - empBefore - monthlyTaxBefore),
         netAnnual: r2(annualGross - annualContrib - tax),
         employer,
         cost: r2(gross + employer),
@@ -2299,17 +2312,17 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
 
     // 2027: the employee rate drops on 1 April, so the same gross gives two net salaries. One card per period.
     function periodsHtml(p, r){
-      const card = (cls, date, months, rate, contrib, net) =>
+      const card = (cls, date, months, rate, contrib, tax, net) =>
         `<div class="period ${cls}"><div class="period-head"><strong>From ${date}</strong><span>${months}</span></div>`
         + row(`Social security ${pctFmt.format(rate * 100)}%`, '− ' + eur(contrib))
-        + row('Income tax', '− ' + eur(r.monthlyTax))
+        + row('Income tax', '− ' + eur(tax))
         + row('Net per month', eur(net), 'total') + '</div>';
       const gain = r2(r.net - r.netBefore);
       return '<div class="periods">'
-        + card('before', '1 January 2027', 'January – March', r.rateBefore, r.empBefore, r.netBefore)
-        + card('after', '1 April 2027', 'April – December', r.rateAfter, r.empAfter, r.net)
+        + card('before', '1 January 2027', 'January – March', r.rateBefore, r.empBefore, r.monthlyTaxBefore, r.netBefore)
+        + card('after', '1 April 2027', 'April – December', r.rateAfter, r.empAfter, r.monthlyTax, r.net)
         + '</div>'
-        + (gain > 0 ? `<div class="note">From 1 April 2027 you take home <strong>${eur(gain)} more a month</strong> on the same gross, because your contribution drops from ${pctFmt.format(r.rateBefore * 100)}% to ${pctFmt.format(r.rateAfter * 100)}% (Law 5355/2026).</div>` : '');
+        + (gain > 0 ? `<div class="note">From 1 April 2027 you take home <strong>${eur(gain)} more a month</strong> on the same gross. Your contribution drops by ${eur(r.empBefore - r.empAfter)} (from ${pctFmt.format(r.rateBefore * 100)}% to ${pctFmt.format(r.rateAfter * 100)}%, Law 5355/2026)${r.monthlyTax > r.monthlyTaxBefore ? `, and the tax rises by ${eur(r.monthlyTax - r.monthlyTaxBefore)} because more of your pay is taxable` : ''}.</div>` : '');
     }
 
     function render(p, r){

@@ -2084,7 +2084,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
           <div class="guide-grid">
             <div>
               <h3>Ιδιωτικός τομέας</h3>
-              <p>Από τον μικτό αφαιρούνται οι εισφορές του εργαζομένου στον e-ΕΦΚΑ: <strong>13,37%</strong>, και από 1/4/2027 <strong>12,87%</strong>, μέχρι το πλαφόν των 7.761,94 € τον μήνα. Ό,τι μένει είναι το φορολογητέο. Ο φόρος βγαίνει από την κλίμακα του άρθρου 15 ΚΦΕ (9% έως 44%, με μειωμένους συντελεστές για παιδιά και νέους έως 30 ετών) μείον την έκπτωση φόρου (777 € χωρίς παιδιά). Ο ετήσιος φόρος μοιράζεται στους 14 μισθούς.</p>
+              <p>Από τον μικτό αφαιρούνται οι εισφορές του εργαζομένου στον e-ΕΦΚΑ: <strong>13,37%</strong>, και από 1/4/2027 <strong>12,87%</strong>, μέχρι το πλαφόν των 7.761,94 € τον μήνα. Ό,τι μένει είναι το φορολογητέο. Ο φόρος βγαίνει από την κλίμακα του άρθρου 15 ΚΦΕ (9% έως 44%, με μειωμένους συντελεστές για παιδιά και νέους έως 30 ετών) μείον την έκπτωση φόρου (777 € χωρίς παιδιά). Ο εργοδότης ανάγει κάθε μήνα το φορολογητέο σε έτος (επί 14) και κρατά το 1/14 του φόρου. Γι' αυτό από 1/4/2027, που οι εισφορές πέφτουν, ο φόρος του μήνα ανεβαίνει λίγο.</p>
             </div>
             <div>
               <h3>Δημόσιο</h3>
@@ -2868,12 +2868,19 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       const taxableAnnual = r2(annualGross - annualContrib);
       const taxableForTax = p.repat ? r2(taxableAnnual * 0.5) : taxableAnnual;
       const t = taxFor(p.year, taxableForTax, p.ageBand, p.children);
-      // Ο φόρος του μισθού μένει σε 14 ή 12 δόσεις, ό,τι προσθέτουν οι ώρες μοιράζεται στους 12 μήνες.
-      const taxableBase = r2(annualGrossBase - annualContribBase);
-      const baseAnnualTax = ot.amount ? taxFor(p.year, p.repat ? r2(taxableBase * 0.5) : taxableBase, p.ageBand, p.children).tax : t.tax;
-      const taxableOt = r2(taxableBase + (ot.amount - otContrib) * 12);
-      const otTax = ot.amount ? r2((taxFor(p.year, p.repat ? r2(taxableOt * 0.5) : taxableOt, p.ageBand, p.children).tax - baseAnnualTax) / 12) : 0;
-      const monthlyTax = r2(r2(baseAnnualTax / p.payMonths) + otTax);
+      // Η παρακράτηση του μήνα (ΠΟΛ.1072/2015): το φορολογητέο του μήνα επί 14 ή 12, φόρος έτους, διά 14 ή 12.
+      // Ό,τι προσθέτουν οι ώρες μοιράζεται στους 12 μήνες. Το 2027 οι δύο περίοδοι έχουν άλλες εισφορές, άρα και άλλο φόρο.
+      const yearTax = taxable => taxFor(p.year, p.repat ? r2(taxable * 0.5) : taxable, p.ageBand, p.children).tax;
+      const withheld = (contrib, contribOt) => {
+        const base = r2(annualGrossBase - r2(contrib * p.payMonths));
+        const baseTax = yearTax(base);
+        const extra = ot.amount ? r2((yearTax(r2(base + (ot.amount - contribOt) * 12)) - baseTax) / 12) : 0;
+        return { total: r2(r2(baseTax / p.payMonths) + extra), ot: extra };
+      };
+      const tax = withheld(empMonthly, otContrib);
+      const taxBeforeCut = cut ? withheld(empMonthlyBeforeCut, otContribBeforeCut) : tax;
+      const monthlyTax = tax.total;
+      const otTax = tax.ot;
       const employerMonthlyCost = r2(gross + ot.amount + employerMonthly + otEmployer);
       const payTotal = r2(gross + ot.amount);
       empMonthly = r2(empMonthly + otContrib);
@@ -2885,11 +2892,12 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
         gross,
         empRate: empRate - cut,
         empRateBeforeCut: empRate,
-        ot: { ...ot, contrib: otContrib, contribBeforeCut: otContribBeforeCut, tax: otTax, net: r2(ot.amount - otContrib - otTax), netBeforeCut: r2(ot.amount - otContribBeforeCut - otTax), hourly: otHourly(p, gross) },
+        ot: { ...ot, contrib: otContrib, contribBeforeCut: otContribBeforeCut, tax: otTax, taxBeforeCut: taxBeforeCut.ot, net: r2(ot.amount - otContrib - otTax), netBeforeCut: r2(ot.amount - otContribBeforeCut - taxBeforeCut.ot), hourly: otHourly(p, gross) },
         payTotal,
         empMonthly,
         empMonthlyBeforeCut: cut ? empMonthlyBeforeCut : null,
-        netMonthlyBeforeCut: cut ? r2(payTotal - empMonthlyBeforeCut - monthlyTax) : null,
+        monthlyTaxBeforeCut: cut ? taxBeforeCut.total : null,
+        netMonthlyBeforeCut: cut ? r2(payTotal - empMonthlyBeforeCut - taxBeforeCut.total) : null,
         engEpikourikiEmp, engEpikourikiErg, engPronoia,
         employerMonthly,
         monthlyTax,
@@ -2992,7 +3000,10 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
         : r2(contribMonthly * 12);
       const taxableAnnual = r2(annualGross - annualContrib);
       const t = taxFor(p.year, taxableAnnual, p.ageBand, p.children);
-      const monthlyTax = r2(t.tax / 12);
+      // Η παρακράτηση του μήνα: το φορολογητέο του μήνα επί 12, φόρος έτους, διά 12.
+      const withheld = contrib => r2(taxFor(p.year, r2(annualGross - r2(contrib * 12)), p.ageBand, p.children).tax / 12);
+      const monthlyTax = withheld(contribMonthly);
+      const taxBeforeCut = withheld(contribBeforeCut);
 
       return {
         sector: 'public',
@@ -3006,7 +3017,8 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
         totalRate: insurable > 0 ? contribMonthly / insurable : 0,
         empMonthly: contribMonthly,
         empMonthlyBeforeCut: cut ? contribBeforeCut : null,
-        netMonthlyBeforeCut: cut ? r2(gross - contribBeforeCut - monthlyTax) : null,
+        monthlyTaxBeforeCut: cut ? taxBeforeCut : null,
+        netMonthlyBeforeCut: cut ? r2(gross - contribBeforeCut - taxBeforeCut) : null,
         monthlyTax,
         mtpyEntry: 0,
         netMonthly: r2(gross - contribMonthly - monthlyTax),
@@ -3067,7 +3079,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
     function periodsHtml(p, r, ot){
       const pct = x => fmt.format(r2(x * 100)) + '%';
       const engineer = r.sector === 'private' && p.role === 'engineer';
-      const card = (cls, date, monthsText, rate, contrib, otContrib, net) => {
+      const card = (cls, date, monthsText, rate, contrib, otContrib, tax, otTax, net) => {
         let rows = row(engineer ? 'Εισφορές' : `Εισφορές ${pct(rate)}`, '− ' + euro(contrib));
         if(engineer){
           rows += row(`• e-ΕΦΚΑ ${pct(rate)}`, euro(r2(contrib - r.engEpikourikiEmp - r.engPronoia)), 'sub');
@@ -3075,19 +3087,24 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
           rows += row('• Πρόνοια / Εφάπαξ', euro(r.engPronoia), 'sub');
         }
         if(ot) rows += row('• Για τις επιπλέον ώρες', euro(otContrib), 'sub');
-        rows += row('Φόρος', '− ' + euro(r.monthlyTax));
-        if(ot) rows += row('• Για τις επιπλέον ώρες', euro(ot.tax), 'sub');
+        rows += row('Φόρος', '− ' + euro(tax));
+        if(ot) rows += row('• Για τις επιπλέον ώρες', euro(otTax), 'sub');
         rows += row('Καθαρά τον μήνα', euro(net), 'total');
         return `<div class="period ${cls}"><div class="period-head"><strong>Από ${date}</strong><span>${monthsText}</span></div>${rows}</div>`;
       };
 
       const gain = r2(r.netMonthly - r.netMonthlyBeforeCut);
       let html = '<div class="periods">'
-        + card('before', '01/01/2027', 'Ιανουάριος – Μάρτιος', r.empRateBeforeCut, r.empMonthlyBeforeCut, ot && ot.contribBeforeCut, r.netMonthlyBeforeCut)
-        + card('after', '01/04/2027', 'Απρίλιος – Δεκέμβριος', r.empRate, r.empMonthly, ot && ot.contrib, r.netMonthly)
+        + card('before', '01/01/2027', 'Ιανουάριος – Μάρτιος', r.empRateBeforeCut, r.empMonthlyBeforeCut, ot && ot.contribBeforeCut, r.monthlyTaxBeforeCut, ot && ot.taxBeforeCut, r.netMonthlyBeforeCut)
+        + card('after', '01/04/2027', 'Απρίλιος – Δεκέμβριος', r.empRate, r.empMonthly, ot && ot.contrib, r.monthlyTax, ot && ot.tax, r.netMonthly)
         + '</div>';
       if(gain > 0){
-        html += `<div class="note">Από 01/04/2027 παίρνεις <strong>${euro(gain)} περισσότερα τον μήνα</strong> με τον ίδιο μικτό, γιατί η εισφορά σου πέφτει από ${pct(r.empRateBeforeCut)} σε ${pct(r.empRate)} (ν. 5355/2026).</div>`;
+        const lessContrib = r2(r.empMonthlyBeforeCut - r.empMonthly);
+        const moreTax = r2(r.monthlyTax - r.monthlyTaxBeforeCut);
+        const why = moreTax > 0
+          ? `Οι εισφορές πέφτουν ${euro(lessContrib)} (από ${pct(r.empRateBeforeCut)} σε ${pct(r.empRate)}, ν. 5355/2026) και ο φόρος ανεβαίνει ${euro(moreTax)}, γιατί φορολογείται μεγαλύτερο ποσό.`
+          : `Οι εισφορές πέφτουν από ${pct(r.empRateBeforeCut)} σε ${pct(r.empRate)} (ν. 5355/2026).`;
+        html += `<div class="note">Από 01/04/2027 παίρνεις <strong>${euro(gain)} περισσότερα τον μήνα</strong> με τον ίδιο μικτό. ${why}</div>`;
       }
       return html;
     }
