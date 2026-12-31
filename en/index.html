@@ -591,6 +591,75 @@
       font-weight:600;
     }
 
+    /* 2027: δύο πλαίσια, ένα ως τις 31/3 και ένα από 1/4 (αλλάζει η εισφορά του εργαζομένου) */
+    .periods{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(185px, 1fr));
+      gap:12px;
+      margin:14px 0 10px;
+    }
+
+    .period{
+      display:flex;
+      flex-direction:column;
+      border:1px solid rgba(13,148,136,.3);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .period-head{
+      padding:10px 14px;
+      background:var(--soft);
+      color:var(--pri-dark);
+    }
+
+    .period-head strong{
+      display:block;
+      font-size:16px;
+      font-weight:800;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .period-head span{
+      font-size:12.5px;
+    }
+
+    .period.after .period-head{
+      background:var(--pri);
+      color:#fff;
+    }
+
+    .period .result{
+      margin:0 14px;
+      padding:9px 0;
+      font-size:13px;
+    }
+
+    .period .result.sub{
+      padding:6px 0 6px 10px;
+      font-size:12px;
+    }
+
+    .period .result:has(+ .total){
+      margin-bottom:5px;
+      border-bottom:0;
+    }
+
+    .period .result.total{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:2px;
+      margin:auto 10px 10px;
+      padding:11px 14px;
+      font-size:13px;
+    }
+
+    .period .result.total .val{
+      font-size:23px;
+      letter-spacing:-.5px;
+    }
+
     .result .ot-how{
       display:block;
       margin-top:1px;
@@ -1888,7 +1957,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       <div class="guide-grid">
         <div>
           <h3>1. Social security (EFKA)</h3>
-          <p>The employee pays 13.37% of the gross salary to e-EFKA for pension, health and unemployment insurance. From 1 April 2027 it is planned to drop to 12.87%. The employer pays another 21.79% on top. Both stop at a monthly ceiling of €7,761.94.</p>
+          <p>The employee pays 13.37% of the gross salary to e-EFKA for pension, health and unemployment insurance. From 1 April 2027 it drops to 12.87% (<a href="https://www.taxheaven.gr/law/5355/2026" target="_blank" rel="noopener">Law 5355/2026</a>, Article 21). The employer pays another 21.79% on top. Both stop at a monthly ceiling of €7,761.94.</p>
         </div>
         <div>
           <h3>2. Income tax</h3>
@@ -2056,7 +2125,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       return r2(Math.max(0, annualTax(year, taxable, ageBand, children) - taxCredit(children, taxable)));
     }
 
-    // Εισφορά εργαζομένου 13,37%· από 1/4/2027 −0,5% (εισφορά ΔΥΠΑ, σχέδιο νόμου). Πλαφόν 7.761,94 €/μήνα.
+    // Εισφορά εργαζομένου 13,37%· από 1/4/2027 −0,5% (εισφορά ΔΥΠΑ, ν. 5355/2026 άρθρο 21). Πλαφόν 7.761,94 €/μήνα.
     const EMPLOYEE_RATE = 0.1337;
     const DYPA_CUT_2027 = 0.005;
     const INSURANCE_CAP = 7761.94;
@@ -2205,6 +2274,8 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       const employer = r2(insured * EMPLOYER_RATE);
       return {
         gross, empBefore, empAfter, annualGross, annualContrib, taxable, forTax, before, credit, tax, monthlyTax,
+        rateBefore: EMPLOYEE_RATE,
+        rateAfter: p.year === 2027 ? EMPLOYEE_RATE - DYPA_CUT_2027 : EMPLOYEE_RATE,
         net: r2(gross - empAfter - monthlyTax),
         netBefore: r2(gross - empBefore - monthlyTax),
         netAnnual: r2(annualGross - annualContrib - tax),
@@ -2215,28 +2286,45 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
     }
 
     // Net → gross by bisection (net grows with gross).
-    function grossForNet(p, target){
+    // key: 'net', or 'netBefore' for the net salary up to 31 March 2027.
+    function grossForNet(p, target, key = 'net'){
       let lo = 0, hi = Math.max(1000, target * 3);
-      while(compute(p, hi).net < target && hi < 1e7) hi *= 2;
+      while(compute(p, hi)[key] < target && hi < 1e7) hi *= 2;
       for(let i = 0; i < 60; i++){
         const mid = (lo + hi) / 2;
-        if(compute(p, mid).net < target) lo = mid; else hi = mid;
+        if(compute(p, mid)[key] < target) lo = mid; else hi = mid;
       }
       return Math.ceil(hi * 100) / 100;
     }
 
+    // 2027: the employee rate drops on 1 April, so the same gross gives two net salaries. One card per period.
+    function periodsHtml(p, r){
+      const card = (cls, date, months, rate, contrib, net) =>
+        `<div class="period ${cls}"><div class="period-head"><strong>From ${date}</strong><span>${months}</span></div>`
+        + row(`Social security ${pctFmt.format(rate * 100)}%`, '− ' + eur(contrib))
+        + row('Income tax', '− ' + eur(r.monthlyTax))
+        + row('Net per month', eur(net), 'total') + '</div>';
+      const gain = r2(r.net - r.netBefore);
+      return '<div class="periods">'
+        + card('before', '1 January 2027', 'January – March', r.rateBefore, r.empBefore, r.netBefore)
+        + card('after', '1 April 2027', 'April – December', r.rateAfter, r.empAfter, r.net)
+        + '</div>'
+        + (gain > 0 ? `<div class="note">From 1 April 2027 you take home <strong>${eur(gain)} more a month</strong> on the same gross, because your contribution drops from ${pctFmt.format(r.rateBefore * 100)}% to ${pctFmt.format(r.rateAfter * 100)}% (Law 5355/2026).</div>` : '');
+    }
+
     function render(p, r){
       const box = $('results');
-      const after = p.year === 2027 ? ' (from April 2027)' : '';
+      const two = p.year === 2027;
       let html = '';
-      html += `<div class="subsection-title">Monthly${after}</div>`;
+      html += `<div class="subsection-title">Monthly</div>`;
       html += row('Gross salary', eur(r.gross));
-      html += row(`Employee social security (EFKA)<span class="sub">${pctFmt.format((p.year === 2027 ? EMPLOYEE_RATE - DYPA_CUT_2027 : EMPLOYEE_RATE) * 100)}%${r.gross > INSURANCE_CAP ? `, capped at ${eur(INSURANCE_CAP)}` : ''}</span>`, '− ' + eur(r.empAfter), 'minus');
-      html += row(`Income tax withheld<span class="sub">annual tax ÷ ${p.payMonths}</span>`, '− ' + eur(r.monthlyTax), 'minus');
-      html += row('Net salary', eur(r.net), 'total');
-      if(p.year === 2027){
-        html += `<div class="note">January–March 2027 the employee rate is still 13.37%, so the net salary is ${eur(r.netBefore)}. From 1 April 2027 the unemployment (DYPA) contribution drops by 0.5 points (draft law).</div>`;
+      if(two && p.mode === 'net'){
+        html += `<div class="note">This gross gives you ${eur(p.amount)} net from 1 April 2027. To get it from 1 January you need ${eur(grossForNet(p, p.amount, 'netBefore'))} gross.</div>`;
       }
+      if(two) html += periodsHtml(p, r);
+      if(!two) html += row(`Employee social security (EFKA)<span class="sub">${pctFmt.format(EMPLOYEE_RATE * 100)}%${r.gross > INSURANCE_CAP ? `, capped at ${eur(INSURANCE_CAP)}` : ''}</span>`, '− ' + eur(r.empAfter), 'minus');
+      if(!two) html += row(`Income tax withheld<span class="sub">annual tax ÷ ${p.payMonths}</span>`, '− ' + eur(r.monthlyTax), 'minus');
+      if(!two) html += row('Net salary', eur(r.net), 'total');
 
       html += `<div class="subsection-title">Yearly (${p.payMonths} payments)</div>`;
       html += row('Gross income', eur(r.annualGross));
@@ -2261,7 +2349,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
 
       const deductions = r.annualGross ? (r.annualContrib + r.tax) / r.annualGross * 100 : 0;
       $('kNet').textContent = eur(r.net);
-      $('kNetSub').textContent = p.mode === 'net' ? `needs ${eur(r.gross)} gross` : `× ${p.payMonths} payments${after}`;
+      $('kNetSub').textContent = two ? `from 1 April · ${eur(r.netBefore)} until March` : p.mode === 'net' ? `needs ${eur(r.gross)} gross` : `× ${p.payMonths} payments`;
       $('kYear').textContent = eur(r.netAnnual);
       $('kCost').textContent = eur(r.cost);
       $('kRate').textContent = pctFmt.format(deductions) + '%';

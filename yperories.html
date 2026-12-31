@@ -589,6 +589,75 @@
       font-weight:600;
     }
 
+    /* 2027: δύο πλαίσια, ένα ως τις 31/3 και ένα από 1/4 (αλλάζει η εισφορά του εργαζομένου) */
+    .periods{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(185px, 1fr));
+      gap:12px;
+      margin:14px 0 10px;
+    }
+
+    .period{
+      display:flex;
+      flex-direction:column;
+      border:1px solid rgba(13,148,136,.3);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .period-head{
+      padding:10px 14px;
+      background:var(--soft);
+      color:var(--pri-dark);
+    }
+
+    .period-head strong{
+      display:block;
+      font-size:16px;
+      font-weight:800;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .period-head span{
+      font-size:12.5px;
+    }
+
+    .period.after .period-head{
+      background:var(--pri);
+      color:#fff;
+    }
+
+    .period .result{
+      margin:0 14px;
+      padding:9px 0;
+      font-size:13px;
+    }
+
+    .period .result.sub{
+      padding:6px 0 6px 10px;
+      font-size:12px;
+    }
+
+    .period .result:has(+ .total){
+      margin-bottom:5px;
+      border-bottom:0;
+    }
+
+    .period .result.total{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:2px;
+      margin:auto 10px 10px;
+      padding:11px 14px;
+      font-size:13px;
+    }
+
+    .period .result.total .val{
+      font-size:23px;
+      letter-spacing:-.5px;
+    }
+
     .result .ot-how{
       display:block;
       margin-top:1px;
@@ -2127,7 +2196,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       return r2(Math.max(0, annualTax(year, taxable, ageBand, children) - taxCredit(children, taxable)));
     }
 
-    // Εισφορά εργαζομένου 13,37%· από 1/4/2027 −0,5% (εισφορά ΔΥΠΑ, σχέδιο νόμου). Πλαφόν 7.761,94 €/μήνα.
+    // Εισφορά εργαζομένου 13,37%· από 1/4/2027 −0,5% (εισφορά ΔΥΠΑ, ν. 5355/2026 άρθρο 21). Πλαφόν 7.761,94 €/μήνα.
     const EMPLOYEE_RATE = 0.1337;
     const DYPA_CUT_2027 = 0.005;
     const INSURANCE_CAP = 7761.94;

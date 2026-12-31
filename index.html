@@ -591,6 +591,75 @@
       font-weight:600;
     }
 
+    /* 2027: δύο πλαίσια, ένα ως τις 31/3 και ένα από 1/4 (αλλάζει η εισφορά του εργαζομένου) */
+    .periods{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(185px, 1fr));
+      gap:12px;
+      margin:14px 0 10px;
+    }
+
+    .period{
+      display:flex;
+      flex-direction:column;
+      border:1px solid rgba(13,148,136,.3);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .period-head{
+      padding:10px 14px;
+      background:var(--soft);
+      color:var(--pri-dark);
+    }
+
+    .period-head strong{
+      display:block;
+      font-size:16px;
+      font-weight:800;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .period-head span{
+      font-size:12.5px;
+    }
+
+    .period.after .period-head{
+      background:var(--pri);
+      color:#fff;
+    }
+
+    .period .result{
+      margin:0 14px;
+      padding:9px 0;
+      font-size:13px;
+    }
+
+    .period .result.sub{
+      padding:6px 0 6px 10px;
+      font-size:12px;
+    }
+
+    .period .result:has(+ .total){
+      margin-bottom:5px;
+      border-bottom:0;
+    }
+
+    .period .result.total{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:2px;
+      margin:auto 10px 10px;
+      padding:11px 14px;
+      font-size:13px;
+    }
+
+    .period .result.total .val{
+      font-size:23px;
+      letter-spacing:-.5px;
+    }
+
     .result .ot-how{
       display:block;
       margin-top:1px;
@@ -2028,7 +2097,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
           </div>
 
           <h3 id="pinakas">Πίνακας: τι μένει από κάθε μικτό μισθό το 2027</h3>
-          <p>Καθαρά ανά μισθό από τον Απρίλιο 2027, στον ιδιωτικό τομέα, με 14 μισθούς, για εργαζόμενο 31 ετών και πάνω. Η τελευταία στήλη δείχνει τι πληρώνει ο εργοδότης τον μήνα για τον ίδιο μισθό. Η εισφορά 12,87% και ο μηδενικός φόρος των τριτέκνων στηρίζονται σε σχέδιο νόμου.</p>
+          <p>Καθαρά ανά μισθό από τον Απρίλιο 2027, στον ιδιωτικό τομέα, με 14 μισθούς, για εργαζόμενο 31 ετών και πάνω. Η τελευταία στήλη δείχνει τι πληρώνει ο εργοδότης τον μήνα για τον ίδιο μισθό. Η εισφορά 12,87% και ο μηδενικός φόρος των τριτέκνων προβλέπονται στον <a href="https://www.taxheaven.gr/law/5355/2026" target="_blank" rel="noopener">ν. 5355/2026</a> (άρθρα 21 και 4).</p>
           <div class="guide-table"><table>
             <thead><tr><th>Μικτός</th><th>Χωρίς παιδιά</th><th>1 παιδί</th><th>2 παιδιά</th><th>3 παιδιά</th><th>Κόστος εργοδότη</th></tr></thead>
             <tbody>
@@ -2119,7 +2188,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
               <li><a href="https://www.e-efka.gov.gr/el/egkyklioi-kai-genika-eggrapha/egkyklios-42026" target="_blank" rel="noopener">e-ΕΦΚΑ, εγκύκλιος 4/2026: πλαφόν 7.761,94 € και ποσά ασφαλιστικών κατηγοριών από 1/1/2026</a></li>
               <li><a href="https://www.e-efka.gov.gr/el/sychnes-eroteseis/asphalisi-eisphores/asphalismenoi/misthotoi-0/genikes-eroteseis" target="_blank" rel="noopener">e-ΕΦΚΑ, συχνές ερωτήσεις για την ασφάλιση μισθωτών</a></li>
               <li><a href="https://minfin.gov.gr/wp-content/uploads/2026/10/%CE%9A%CF%85%CF%81%CE%B9%CF%8C%CF%84%CE%B5%CF%81%CE%B1-%CF%83%CE%B7%CE%BC%CE%B5%CE%AF%CE%B1-%CE%A0%CF%81%CE%BF%CF%83%CF%87%CE%B5%CE%B4%CE%AF%CE%BF%CF%85-2027.pdf" target="_blank" rel="noopener">Υπουργείο Εθνικής Οικονομίας και Οικονομικών, Προσχέδιο Προϋπολογισμού 2027: κυριότερα σημεία</a></li>
-              <li><a href="https://minfin.gov.gr/anartithike-se-dimosia-diavoulefsi-to-nomoschedio-me-ta-metra-pou-anakoinothikan-stin-90i-diethni-ekthesi-thessalonikis-kai-efarmozontai-kata-ta-eti-2026-kai-2027/" target="_blank" rel="noopener">Υπουργείο Εθνικής Οικονομίας και Οικονομικών: το νομοσχέδιο με τα μέτρα της ΔΕΘ σε δημόσια διαβούλευση</a></li>
+              <li><a href="https://www.taxheaven.gr/law/5355/2026" target="_blank" rel="noopener">Ν. 5355/2026 (ΦΕΚ Α΄ 188/13.11.2026): μείωση εισφοράς ανεργίας από 1/4/2027 (άρθρο 21), κλίμακα τριτέκνων (άρθρο 4)</a></li>
               <li><a href="https://www.oenet.gr/online/oen/item/134328-anaprosarmogi-ton-vasikon-misthon-tou-prosopikou-dimosiou-tomea-etous-2026" target="_blank" rel="noopener">Εγκύκλιος 54692 ΕΞ/03-04-2026: αναπροσαρμογή βασικών μισθών δημόσιου τομέα (κείμενο στο oenet.gr)</a></li>
             </ul>
             <p>Οι σύνδεσμοι ελέγχθηκαν την 1/11/2026. <a href="/methodos.html">Πώς υπολογίζουμε και πώς ελέγχουμε τα νούμερα</a> · <a href="/contact.html">Βρήκες λάθος; Γράψε μας</a></p>
@@ -2285,7 +2354,7 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
     }
 
     // Από 1/4/2027 η εισφορά ανεργίας (ΔΥΠΑ) του εργαζομένου πέφτει από 1,20% σε 0,70%
-    // (σχέδιο νόμου ΥΠΕΘΟΟ, άρθρο 20 · προσχέδιο προϋπολογισμού 2027). Ιανουάριος-Μάρτιος με τον παλιό.
+    // (ν. 5355/2026, άρθρο 21, ΦΕΚ Α΄ 188/13.11.2026). Ιανουάριος-Μάρτιος με τον παλιό.
     const DYPA_CUT_2027 = 0.005;
     const MONTHS_BEFORE_CUT_2027 = 3;
 
@@ -2814,7 +2883,9 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       return {
         sector: 'private',
         gross,
-        ot: { ...ot, contrib: otContrib, tax: otTax, net: r2(ot.amount - otContrib - otTax), hourly: otHourly(p, gross) },
+        empRate: empRate - cut,
+        empRateBeforeCut: empRate,
+        ot: { ...ot, contrib: otContrib, contribBeforeCut: otContribBeforeCut, tax: otTax, net: r2(ot.amount - otContrib - otTax), netBeforeCut: r2(ot.amount - otContribBeforeCut - otTax), hourly: otHourly(p, gross) },
         payTotal,
         empMonthly,
         empMonthlyBeforeCut: cut ? empMonthlyBeforeCut : null,
@@ -2927,6 +2998,8 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
         sector: 'public',
         publicMode: p.publicMode,
         substitute: true,
+        empRate: SUBSTITUTE_RATE - cut,
+        empRateBeforeCut: SUBSTITUTE_RATE,
         base: pay.base, baseLabel: pay.baseLabel, allowances: pay.allowances, family,
         gross,
         lines: [{ label: 'Εισφορές μισθωτού e-ΕΦΚΑ', rate: SUBSTITUTE_RATE - cut, amount: contribMonthly }],
@@ -2954,19 +3027,20 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
     }
 
     // Καθαρά → μικτά: διχοτόμηση πάνω στον ίδιο υπολογισμό (ο καθαρός αυξάνει με τον μικτό).
-    function grossForNet(p, targetNet){
+    // key: 'netMonthly', ή 'netMonthlyBeforeCut' για τον καθαρό ως τις 31/3/2027.
+    function grossForNet(p, targetNet, key = 'netMonthly'){
       let lo = 0, hi = Math.max(1000, targetNet * 4);
-      while(computeFor(p, hi).netMonthly < targetNet && hi < 1e7) hi *= 2;
+      while(computeFor(p, hi)[key] < targetNet && hi < 1e7) hi *= 2;
       for(let i = 0; i < 60; i++){
         const mid = (lo + hi) / 2;
-        if(computeFor(p, mid).netMonthly < targetNet) lo = mid; else hi = mid;
+        if(computeFor(p, mid)[key] < targetNet) lo = mid; else hi = mid;
       }
       let gross = Math.ceil(hi * 100) / 100;
       // Ο μικρότερος μικτός σε λεπτά που δίνει τουλάχιστον τον ζητούμενο καθαρό.
-      while(gross > 0.01 && computeFor(p, r2(gross - 0.01)).netMonthly >= targetNet) gross = r2(gross - 0.01);
+      while(gross > 0.01 && computeFor(p, r2(gross - 0.01))[key] >= targetNet) gross = r2(gross - 0.01);
       // Αν και το στρογγυλό ποσό δίνει ακριβώς τον ίδιο καθαρό, προτιμάμε εκείνο.
       const whole = Math.round(gross);
-      if(computeFor(p, whole).netMonthly === computeFor(p, gross).netMonthly) return whole;
+      if(computeFor(p, whole)[key] === computeFor(p, gross)[key]) return whole;
       return r2(gross);
     }
 
@@ -2988,15 +3062,48 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
       teachers: 'Βασικοί του ενιαίου μισθολογίου από 1/4/2026 (εγκ. 54692 ΕΞ/2026), ένα κλιμάκιο ανά 2 έτη. Μόνιμοι: κρατήσεις 22,22% μαζί με ΜΤΠΥ. Αναπληρωτές: εισφορές μισθωτού e-ΕΦΚΑ, χωρίς ΜΤΠΥ και ΤΠΔΥ, φόρος σε 12 μήνες.'
     };
 
+    // 2027: η εισφορά του εργαζομένου πέφτει την 1/4, άρα ο ίδιος μικτός βγάζει δύο καθαρούς.
+    // Κάθε περίοδος έχει δικό της πλαίσιο, με όλες τις κρατήσεις της, με τη σειρά του ημερολογίου.
+    function periodsHtml(p, r, ot){
+      const pct = x => fmt.format(r2(x * 100)) + '%';
+      const engineer = r.sector === 'private' && p.role === 'engineer';
+      const card = (cls, date, monthsText, rate, contrib, otContrib, net) => {
+        let rows = row(engineer ? 'Εισφορές' : `Εισφορές ${pct(rate)}`, '− ' + euro(contrib));
+        if(engineer){
+          rows += row(`• e-ΕΦΚΑ ${pct(rate)}`, euro(r2(contrib - r.engEpikourikiEmp - r.engPronoia)), 'sub');
+          rows += row('• Επικουρική (50%)', euro(r.engEpikourikiEmp), 'sub');
+          rows += row('• Πρόνοια / Εφάπαξ', euro(r.engPronoia), 'sub');
+        }
+        if(ot) rows += row('• Για τις επιπλέον ώρες', euro(otContrib), 'sub');
+        rows += row('Φόρος', '− ' + euro(r.monthlyTax));
+        if(ot) rows += row('• Για τις επιπλέον ώρες', euro(ot.tax), 'sub');
+        rows += row('Καθαρά τον μήνα', euro(net), 'total');
+        return `<div class="period ${cls}"><div class="period-head"><strong>Από ${date}</strong><span>${monthsText}</span></div>${rows}</div>`;
+      };
+
+      const gain = r2(r.netMonthly - r.netMonthlyBeforeCut);
+      let html = '<div class="periods">'
+        + card('before', '01/01/2027', 'Ιανουάριος – Μάρτιος', r.empRateBeforeCut, r.empMonthlyBeforeCut, ot && ot.contribBeforeCut, r.netMonthlyBeforeCut)
+        + card('after', '01/04/2027', 'Απρίλιος – Δεκέμβριος', r.empRate, r.empMonthly, ot && ot.contrib, r.netMonthly)
+        + '</div>';
+      if(gain > 0){
+        html += `<div class="note">Από 01/04/2027 παίρνεις <strong>${euro(gain)} περισσότερα τον μήνα</strong> με τον ίδιο μικτό, γιατί η εισφορά σου πέφτει από ${pct(r.empRateBeforeCut)} σε ${pct(r.empRate)} (ν. 5355/2026).</div>`;
+      }
+      return html;
+    }
+
     function renderResults(p, r){
       const isPublic = r.sector === 'public';
       const reverse = p.direction === 'net' && !fixedPublicPay(p);
       const months = isPublic ? 12 : p.payMonths;
-      const yearNote = p.year === 2027 && (!isPublic || r.substitute) ? ' (από 1/4/2027)' : '';
+      const twoPeriods = r.netMonthlyBeforeCut !== null && r.netMonthlyBeforeCut !== undefined;
       let html = '';
 
       if(reverse){
         html += row('Απαιτούμενος μικτός μηνιαίος', euro(r.gross), 'total gross-total');
+        if(twoPeriods && p.amount > 0){
+          html += `<div class="note">Με αυτόν τον μικτό φτάνεις τα ${euro(p.amount)} καθαρά από 01/04/2027. Για να τα παίρνεις ήδη από 01/01/2027 χρειάζονται ${euro(grossForNet(p, p.amount, 'netMonthlyBeforeCut'))} μικτά.</div>`;
+        }
       }
 
       if(fixedPublicPay(p)){
@@ -3032,13 +3139,19 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
         html += row('Μικτά του μήνα', euro(r.payTotal), 'total gross-total');
       }
 
-      if(isPublic){
+      if(twoPeriods){
+        html += periodsHtml(p, r, ot);
+        // Την ίδια μέρα αλλάζει και ο κατώτατος: όταν ανακοινωθεί, το ποσό μπαίνει στο MIN_WAGE.
+        if(!isPublic && !reverse && r.gross > 0 && r.gross * p.payMonths / 14 <= Math.max(MIN_WAGE, trietiesFloor(p))){
+          html += `<div class="note">Από 01/04/2027 αναμένεται και νέος κατώτατος μισθός. Το ποσό δεν έχει ανακοινωθεί, οπότε ο υπολογισμός γίνεται με τα σημερινά ${euro(MIN_WAGE)}.</div>`;
+        }
+      } else if(isPublic){
         html += row(`Κρατήσεις (${fmt.format(r2(r.totalRate * 100))}%)`, euro(r.empMonthly));
         r.lines.forEach(d => {
           html += row(`• ${d.label} ${fmt.format(r2(d.rate * 100))}%`, euro(d.amount), 'sub');
         });
       } else {
-        html += row('Εισφορές εργαζομένου' + yearNote, euro(r.empMonthly));
+        html += row('Εισφορές εργαζομένου', euro(r.empMonthly));
         if(p.role === 'engineer'){
           html += row('• Επικουρική (μηχανικού, 50%)', euro(r.engEpikourikiEmp), 'sub');
           html += row('• Πρόνοια / Εφάπαξ', euro(r.engPronoia), 'sub');
@@ -3046,24 +3159,25 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
         if(ot) html += row(`• Στις επιπλέον ώρες, μόνο στη βασική τους αξία (${euro(ot.insurable)})`, euro(ot.contrib), 'sub');
       }
 
-      html += row('Παρακρατούμενος φόρος', euro(r.monthlyTax));
-      if(ot) html += row('• Από τις επιπλέον ώρες', euro(ot.tax), 'sub');
+      if(!twoPeriods){
+        html += row('Παρακρατούμενος φόρος', euro(r.monthlyTax));
+        if(ot) html += row('• Από τις επιπλέον ώρες', euro(ot.tax), 'sub');
+      }
       if(r.mtpyEntry){
         html += row('Δικαίωμα εγγραφής ΜΤΠΥ (1/12 των μικτών, 12 δόσεις)', euro(r.mtpyEntry));
         html += row('Καθαρός μηνιαίος τους πρώτους 12 μήνες', euro(r.netMonthly), 'total');
         html += `<div class="note">Μετά τις 12 δόσεις ο καθαρός γίνεται ${euro(r.netRegular)}, όσο ενός μόνιμου στο ίδιο κλιμάκιο. Αν αναγνωριστεί προϋπηρεσία και ανέβει το κλιμάκιο, κρατείται και η διαφορά του δικαιώματος εγγραφής.</div>`;
-      } else {
-        html += row('Καθαρός μηνιαίος' + yearNote, euro(r.netMonthly), 'total');
+      } else if(!twoPeriods){
+        html += row('Καθαρός μηνιαίος', euro(r.netMonthly), 'total');
       }
 
       if(ot){
-        html += `<div class="note">Οι επιπλέον ώρες αφήνουν <strong>${euro(ot.net)} καθαρά</strong> τον μήνα, από ${euro(ot.amount)} μικτά. Ο φόρος και η ετήσια εικόνα μετράνε σαν να κάνεις τις ίδιες ώρες και τους 12 μήνες· τα δώρα μένουν με τον μισθό χωρίς τις ώρες.</div>`;
+        const otNet = twoPeriods && ot.net !== ot.netBeforeCut
+          ? `<strong>${euro(ot.netBeforeCut)} καθαρά</strong> τον μήνα ως τον Μάρτιο και <strong>${euro(ot.net)}</strong> από τον Απρίλιο`
+          : `<strong>${euro(ot.net)} καθαρά</strong> τον μήνα`;
+        html += `<div class="note">Οι επιπλέον ώρες αφήνουν ${otNet}, από ${euro(ot.amount)} μικτά. Ο φόρος και η ετήσια εικόνα μετράνε σαν να κάνεις τις ίδιες ώρες και τους 12 μήνες· τα δώρα μένουν με τον μισθό χωρίς τις ώρες.</div>`;
         if(p.ot.overwork > 22) html += '<div class="note">Η υπερεργασία είναι έως 5 ώρες την εβδομάδα, περίπου 22 τον μήνα· ό,τι περισσεύει είναι υπερωρία με +40%.</div>';
         if(p.ot.overtime > 12.5) html += '<div class="note">Με τόσες υπερωρίες κάθε μήνα ξεπερνάς το όριο των 150 ωρών τον χρόνο. Πάνω από το όριο χρειάζεται άδεια της Επιθεώρησης Εργασίας.</div>';
-      }
-
-      if(r.netMonthlyBeforeCut !== null && r.netMonthlyBeforeCut !== undefined){
-        html += `<div class="note">Ιανουάριος–Μάρτιος 2027 οι εισφορές είναι ${euro(r.empMonthlyBeforeCut)} και ο καθαρός ${euro(r.netMonthlyBeforeCut)}. Από 1/4/2027 η εισφορά ανεργίας του εργαζομένου πέφτει κατά 0,5 μονάδα (σχέδιο νόμου).</div>`;
       }
 
       if(isPublic && r.bonus){
@@ -3072,7 +3186,8 @@ a.article-card.top-story .card-title{font-size:27px;line-height:1.2}}
 
       html += '<div class="subsection-title">Ετήσια εικόνα</div><div class="compact">';
       html += row(`Μικτές ετήσιες αποδοχές (${months} μισθοί${r.bonus ? ' + επίδομα' : ''}${ot ? ' + ώρες 12 μηνών' : ''})`, euro(r.annualGross));
-      html += row(isPublic ? 'Ετήσιες κρατήσεις' : 'Ετήσιες εισφορές εργαζομένου', euro(r.annualContrib));
+      const contribHow = twoPeriods ? `<span class="ot-how">${MONTHS_BEFORE_CUT_2027} μισθοί με ${fmt.format(r2(r.empRateBeforeCut * 100))}%, οι υπόλοιποι με ${fmt.format(r2(r.empRate * 100))}%</span>` : '';
+      html += row((isPublic ? 'Ετήσιες κρατήσεις' : 'Ετήσιες εισφορές εργαζομένου') + contribHow, euro(r.annualContrib));
       html += row('Ετήσιο φορολογητέο', euro(r.taxableAnnual));
       if(!isPublic && p.repat) html += row('Φορολογητέο με 5Γ', euro(r.taxableForTax));
       html += row('Φόρος πριν την έκπτωση', euro(r.taxBefore));
